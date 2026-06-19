@@ -1,0 +1,12 @@
+services:
+  github-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - PORT=${PORT:-3000}
+      - TRANSPORT=${TRANSPORT:-stdio}
+    ports:
+      - "${PORT:-3000}:3000"
+    restart: unless-stopped

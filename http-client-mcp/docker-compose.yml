@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  http-client-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: http-client-mcp
+    ports:
+      - '3000:3000'
+    environment:
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-30000}
+      - MAX_RESPONSE_SIZE=${MAX_RESPONSE_SIZE:-10485760}
+      - RETRY_COUNT=${RETRY_COUNT:-3}
+      - PORT=${PORT:-3000}
+      - TRANSPORT=${TRANSPORT:-stdio}
+      - NODE_ENV=production
+    restart: unless-stopped

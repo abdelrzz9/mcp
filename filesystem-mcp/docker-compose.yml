@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  filesystem-mcp:
+    build: .
+    container_name: filesystem-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      - ROOT_DIRECTORY=/app/data
+      - PORT=3000
+      - TRANSPORT=sse
+    volumes:
+      - ./allowed_files:/app/data
+    restart: unless-stopped
